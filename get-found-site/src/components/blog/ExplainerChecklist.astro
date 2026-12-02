@@ -1,0 +1,30 @@
+---
+/** Infographic: the questions a service explainer page should answer. */
+const questions = [
+  { q: 'Who is it for?', note: 'And who should see someone else.' },
+  { q: 'What happens in the first session?', note: 'Step by step, in plain words.' },
+  { q: 'What does it feel like?', note: 'The question nervous people never ask out loud.' },
+  { q: 'How many sessions do people usually need?', note: 'A range is fine. Say what it depends on.' },
+  { q: 'What does it cost?', note: 'And whether benefits might cover it.' },
+  { q: 'Who does it?', note: 'Their training, and why they do it this way.' },
+  { q: 'How do I book?', note: 'One clear next step.' },
+];
+---
+
+<figure>
+  <p class="text-lg font-bold leading-snug sm:text-xl">What a good service page answers</p>
+  <ol class="mt-5 grid gap-3 sm:grid-cols-2">
+    {
+      questions.map((item, i) => (
+        <li class="flex gap-3 rounded-2xl bg-chalk p-4 ring-1 ring-paper-2">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink text-sm font-extrabold text-paper" aria-hidden="true">{i + 1}</span>
+          <span>
+            <span class="block text-base font-bold leading-snug">{item.q}</span>
+            <span class="mt-1 block text-sm leading-snug text-slate">{item.note}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption class="mt-4 text-sm text-slate">Start with the questions your front desk already answers every week.</figcaption>
+</figure>

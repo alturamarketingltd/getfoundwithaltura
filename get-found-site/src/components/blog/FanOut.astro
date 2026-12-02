@@ -1,0 +1,54 @@
+---
+/** Infographic: how an AI tool turns one question into several searches, then cites the pages that answered. Illustration. */
+const searches = [
+  'dizziness when rolling over in bed causes',
+  'vestibular physiotherapy Kitsilano',
+  'physio or doctor for vertigo',
+  'physio clinic Kitsilano reviews',
+];
+const cited = [
+  { text: "A clinic's page explaining vestibular rehab", yours: true },
+  { text: 'A health information site', yours: false },
+  { text: "Another clinic's Google profile", yours: false },
+];
+const arrow = 'mx-auto my-3 h-6 w-px bg-ink';
+---
+
+<figure>
+  <p class="text-sm font-bold">1. Someone asks</p>
+  <p class="on-dark mt-2 rounded-2xl rounded-bl-sm bg-ink px-5 py-4 text-lg font-semibold leading-snug text-paper">
+    "I get dizzy every time I roll over in bed. Who in Kitsilano can help?"
+  </p>
+
+  <div class={arrow} aria-hidden="true"></div>
+
+  <p class="text-sm font-bold">2. The AI splits it into smaller searches</p>
+  <ul class="mt-2 grid gap-2 sm:grid-cols-2">
+    {
+      searches.map((q) => (
+        <li class="flex items-center gap-2 rounded-xl bg-chalk px-3 py-2.5 text-sm font-medium ring-1 ring-paper-2">
+          <svg viewBox="0 0 20 20" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4 4" stroke-linecap="round" /></svg>
+          {q}
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class={arrow} aria-hidden="true"></div>
+
+  <p class="text-sm font-bold">3. It writes one answer and links the pages it used</p>
+  <ul class="mt-2 grid gap-2">
+    {
+      cited.map((c) => (
+        <li class:list={['flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold', c.yours ? 'bg-sun' : 'bg-chalk ring-1 ring-paper-2']}>
+          <span>{c.text}</span>
+          {c.yours && <span class="shrink-0 rounded-full bg-ink px-2.5 py-0.5 text-xs text-paper">This could be you</span>}
+        </li>
+      ))
+    }
+  </ul>
+
+  <figcaption class="mt-4 text-sm text-slate">
+    Illustration based on Google's description of "query fan-out". Real searches and answers vary.
+  </figcaption>
+</figure>

@@ -1,11 +1,14 @@
 import type { APIRoute } from 'astro';
 import { site } from '../content/site';
+import { getPosts } from '../lib/blog';
 
 // Add new pages here.
 // Trailing slashes match the canonical URLs (Cloudflare redirects /check to /check/).
-const paths = ['/', '/check/', '/privacy/', '/terms/'];
+const pages = ['/', '/check/', '/privacy/', '/terms/'];
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const posts = await getPosts();
+  const paths = [...pages, ...(posts.length ? ['/blog/', ...posts.map((p) => `/blog/${p.id}/`)] : [])];
   const lastmod = new Date().toISOString().slice(0, 10);
   const urls = paths
     .map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${lastmod}</lastmod></url>`)

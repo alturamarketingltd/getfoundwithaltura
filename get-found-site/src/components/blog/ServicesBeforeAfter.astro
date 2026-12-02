@@ -1,0 +1,39 @@
+---
+/** Infographic: a bare services line vs the explanation people need. Example clinic, not a real one. */
+const details = [
+  { term: "Who it's for", text: 'Dizziness, vertigo or balance problems linked to the inner ear.' },
+  { term: 'Your first visit', text: 'A 60-minute assessment. Your physio checks your balance and eye movements to find the cause.' },
+  { term: 'What it feels like', text: 'Some tests can bring the dizziness on for a moment. You set the pace.' },
+  { term: 'How many visits', text: 'It depends on the cause. You get a plan after the first visit.' },
+  { term: 'Cost', text: '$120 for the first visit. It may be covered by your extended health plan.' },
+];
+---
+
+<figure>
+  <div class="grid gap-4 md:grid-cols-[0.9fr_1.1fr] md:items-start">
+    <div class="rounded-2xl bg-chalk p-5 ring-1 ring-paper-2">
+      <p class="text-sm font-semibold text-slate">A typical services page</p>
+      <p class="mt-4 flex items-baseline justify-between gap-4 border-y border-paper-2 py-3 text-lg font-semibold">
+        <span>Vestibular rehab</span><span>$120</span>
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-slate">
+        Someone who's been dizzy for weeks may not know "vestibular" is the word for their problem.
+      </p>
+    </div>
+    <div class="on-dark rounded-2xl bg-ink p-5 text-paper">
+      <p class="text-sm font-semibold text-mist">What they need to know before booking</p>
+      <p class="mt-3 text-xl font-bold">Vestibular rehab</p>
+      <dl class="mt-3 grid gap-3">
+        {
+          details.map((d) => (
+            <div class="border-t border-ink-3 pt-3">
+              <dt class="text-sm font-bold text-sun">{d.term}</dt>
+              <dd class="mt-1 text-base leading-snug">{d.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+  <figcaption class="mt-4 text-sm text-slate">Example for a made-up clinic. Same service, same price.</figcaption>
+</figure>

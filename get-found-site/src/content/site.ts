@@ -61,6 +61,7 @@ export const nav = [
   { label: 'How it works', href: '/#how-it-works' },
   { label: 'Pricing', href: '/#pricing' },
   { label: 'FAQ', href: '/#faq' },
+  { label: 'Blog', href: '/blog/' },
 ];
 
 export const cta = {

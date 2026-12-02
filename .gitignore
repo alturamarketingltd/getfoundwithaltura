@@ -20,3 +20,6 @@ get-found-site.zip
 
 # Visibility check scorecards contain lead details: keep them local
 scorecards/
+
+# Review screenshots of blog drafts
+blog-drafts/

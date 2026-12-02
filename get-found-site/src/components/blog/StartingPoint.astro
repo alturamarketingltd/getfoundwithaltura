@@ -1,0 +1,55 @@
+---
+/**
+ * Infographic: Sozo Rooted Wellness, before and after. A list of equal services vs goal-based starting points.
+ * Service names and goals taken from sozorootedwellness.com (checked Dec 2, 2026). Client approved being named.
+ */
+const services = [
+  'Hyperbaric oxygen',
+  'Shockwave',
+  'Red light',
+  'Cardio MedBed',
+  'TheraWellness',
+  'Assessments',
+  'Core Restore',
+  'Ozone',
+  'Rife frequency',
+  'Foot detox',
+];
+const paths = [
+  { goal: 'Find my starting point', service: 'Wellness assessments' },
+  { goal: 'Move with more ease', service: 'Shockwave therapy' },
+  { goal: 'Feel more in balance', service: 'TheraWellness' },
+  { goal: 'Explore oxygen wellness', service: 'Hyperbaric oxygen' },
+];
+---
+
+<figure>
+  <div class="grid gap-4 md:grid-cols-2 md:items-start">
+    <div class="rounded-2xl bg-chalk p-5 ring-1 ring-paper-2">
+      <p class="text-base font-bold">Before: every service side by side</p>
+      <ul class="mt-4 grid grid-cols-2 gap-2">
+        {services.map((s) => <li class="rounded-lg border border-paper-2 bg-paper px-2.5 py-2 text-sm font-medium">{s}</li>)}
+      </ul>
+      <p class="mt-4 text-sm leading-relaxed text-slate">Visitors had to know what they needed before they could pick.</p>
+    </div>
+
+    <div class="on-dark rounded-2xl bg-ink p-5 text-paper">
+      <p class="text-base font-bold">After: start from what you want</p>
+      <p class="mt-4 text-xl font-bold leading-snug">"What would you like to feel more of?"</p>
+      <ul class="mt-4 grid gap-2">
+        {
+          paths.map((p) => (
+            <li class="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-ink-3 pt-2 text-sm">
+              <span class="font-semibold">{p.goal}</span>
+              <span class="text-mist" aria-hidden="true">→</span>
+              <span class="sr-only">leads to</span>
+              <span class="text-mist">{p.service}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-4 rounded-xl bg-sun px-3 py-2.5 text-sm font-semibold text-ink">Not sure where to start? Book an assessment.</p>
+    </div>
+  </div>
+  <figcaption class="mt-4 text-sm text-slate">Sozo Rooted Wellness, simplified. Goals and service names from their site.</figcaption>
+</figure>
