@@ -330,6 +330,14 @@ const icons: Record<string, string> = {
         <div>
           <h3 id="website-build-h" class="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{websiteBuild.heading}</h3>
           <p class="mt-4 max-w-xl text-lg leading-relaxed text-mist">{websiteBuild.body}</p>
+          <figure class="mt-8 max-w-xl border-t border-ink-3 pt-6">
+            <blockquote class="text-lg font-semibold leading-relaxed">"{websiteBuild.testimonial.quote}"</blockquote>
+            <figcaption class="mt-4 text-sm leading-relaxed text-mist">
+              <span class="font-semibold text-paper">{websiteBuild.testimonial.name}</span>, <a href={websiteBuild.testimonial.siteUrl} class="underline underline-offset-4 hover:text-paper" rel="noopener">{websiteBuild.testimonial.role}</a><br />
+              {websiteBuild.testimonial.project} ·{' '}
+              <a href={websiteBuild.testimonial.storyUrl} class="font-semibold text-paper underline underline-offset-4 hover:text-mist" data-event="blog_click" data-location="website-build">{websiteBuild.testimonial.storyLabel}</a>
+            </figcaption>
+          </figure>
         </div>
         <div class="flex flex-col items-start gap-4">
           <p class="rounded-full border border-mist px-4 py-1.5 text-sm font-semibold text-mist">{websiteBuild.priceNote}</p>

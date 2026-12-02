@@ -488,6 +488,17 @@ export const websiteBuild = {
   body: "We'll build you a new one. Your site then runs on Get Found, with hosting and updates included.",
   priceNote: 'Quoted on your call',
   ctaLabel: 'Ask about a new site',
+  /** Real client quote, approved for the homepage (Dec 2026). About a website redesign only. */
+  testimonial: {
+    quote:
+      "I have never been so thrilled with a website I go on mine all the time now just to look at it and I'm so proud to show people it so I cannot thank you enough.",
+    name: 'Darcelle Burandt',
+    role: 'Founder, Sozo Rooted Wellness, The Villages, FL',
+    project: 'Website redesign',
+    siteUrl: 'https://sozorootedwellness.com/',
+    storyLabel: 'Read how we did it',
+    storyUrl: '/blog/explain-what-you-do/',
+  },
 };
 
 /* ------------------------------------------------------------------ */
