@@ -12,9 +12,11 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   /** Landing pages: logo only in the header, no menu or header button. */
   minimal?: boolean;
+  /** Keep this page out of search results (e.g. the agreement page). */
+  noindex?: boolean;
 }
 
-const { title = site.title, description = site.description, jsonLd = [], minimal = false } = Astro.props;
+const { title = site.title, description = site.description, jsonLd = [], minimal = false, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 const ogImage = new URL(site.ogImage, site.url).toString();
 const year = new Date().getFullYear();
@@ -28,6 +30,7 @@ const year = new Date().getFullYear();
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#002fa7" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />

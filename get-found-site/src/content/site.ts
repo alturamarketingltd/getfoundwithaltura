@@ -677,5 +677,5 @@ export const footer = {
 /* ------------------------------------------------------------------ */
 
 export const legal = {
-  lastUpdated: 'November 2026',
+  lastUpdated: 'December 2026',
 };

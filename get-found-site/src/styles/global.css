@@ -157,6 +157,7 @@
   }
   .legal p,
   .legal ul {
+    max-width: 62ch;
     margin-bottom: 1rem;
     line-height: 1.7;
     color: var(--color-slate);

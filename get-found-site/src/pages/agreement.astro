@@ -1,0 +1,407 @@
+---
+/**
+ * /agreement/: the Get Found Service Agreement, signed online.
+ * Not linked from the site and kept out of search. Send clients the link, optionally prefilled:
+ *   /agreement/?plan=12-month&currency=CAD&setup=existing&start=2027-01-05
+ *   plan: monthly | 6-month | 12-month   currency: CAD | USD   setup: existing | new | unsure   start: YYYY-MM-DD
+ * Each signature is emailed to you through Web3Forms with the agreement version and a fingerprint of the text.
+ * Check the plan and amounts in that email against what you quoted before invoicing.
+ */
+import Layout from '../layouts/Layout.astro';
+import AgreementText from '../components/AgreementText.astro';
+import { site, SCORECARD_FORM_ENDPOINT, WEB3FORMS_ACCESS_KEY, CONTACT_EMAIL } from '../content/site';
+import { AGREEMENT_VERSION, agreementPlans, setupFees, signer, consents } from '../content/agreement';
+
+const live = Boolean(SCORECARD_FORM_ENDPOINT);
+const input =
+  'mt-2 block w-full rounded-xl border-2 border-ink/25 bg-paper px-4 py-3 text-base font-medium text-ink placeholder:text-hint';
+const label = 'block text-sm font-semibold';
+const choice =
+  'flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-ink/20 bg-paper p-4 has-[:checked]:border-ink has-[:checked]:bg-chalk';
+const versionDate = new Date(`${AGREEMENT_VERSION}T12:00:00Z`).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const fmt = (n: number) => n.toLocaleString('en-US');
+---
+
+<Layout title={`Service agreement | ${site.name}`} description="The Get Found Service Agreement." minimal noindex>
+  <section class="on-dark bg-ink text-paper print:bg-white print:text-black">
+    <div class="wrap max-w-3xl pb-12 pt-6 md:pb-16 md:pt-10">
+      <h1 class="text-[2.25rem] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[3rem]">Get Found Service Agreement</h1>
+      <p class="mt-5 text-lg leading-relaxed text-mist print:text-black">
+        Between {signer.company} and your business. Read it through, then fill in your details and sign at the bottom. You can
+        save a copy once it's signed.
+      </p>
+      <p class="mt-4 text-sm text-mist print:text-black">Version: {versionDate}</p>
+    </div>
+  </section>
+
+  <div class="on-light bg-paper text-ink print:bg-white">
+    <div class="wrap max-w-3xl py-12 md:py-16">
+      <AgreementText />
+
+      <!-- Signing -->
+      <section id="sign" class="mt-16 scroll-mt-6 border-t-2 border-ink pt-10" aria-labelledby="sign-h">
+        <h2 id="sign-h" class="text-3xl font-extrabold tracking-tight sm:text-4xl">Your details and signature</h2>
+
+        <form
+          id="agreement-form"
+          class="mt-8 grid gap-10"
+          data-endpoint={SCORECARD_FORM_ENDPOINT}
+          data-access-key={WEB3FORMS_ACCESS_KEY}
+          data-version={AGREEMENT_VERSION}
+          data-plans={JSON.stringify(agreementPlans)}
+          data-setup={JSON.stringify(setupFees)}
+          data-consents={JSON.stringify(consents)}
+          novalidate
+        >
+          <fieldset class="grid gap-5 sm:grid-cols-2">
+            <legend class="mb-4 text-xl font-bold">Your business</legend>
+            <div>
+              <label for="ag-legal" class={label}>Legal business name</label>
+              <input id="ag-legal" name="legal_name" required maxlength="160" autocomplete="organization" class={input} />
+            </div>
+            <div>
+              <label for="ag-operating" class={label}>Operating name <span class="font-normal text-slate">(if different)</span></label>
+              <input id="ag-operating" name="operating_name" maxlength="160" class={input} />
+            </div>
+            <div>
+              <label for="ag-contact" class={label}>Contact name</label>
+              <input id="ag-contact" name="contact_name" required maxlength="120" autocomplete="name" class={input} />
+            </div>
+            <div>
+              <label for="ag-title" class={label}>Contact title</label>
+              <input id="ag-title" name="contact_title" required maxlength="120" placeholder="Owner" class={input} />
+            </div>
+            <div>
+              <label for="ag-email" class={label}>Email</label>
+              <input id="ag-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" class={input} />
+            </div>
+            <div>
+              <label for="ag-phone" class={label}>Phone</label>
+              <input id="ag-phone" name="phone" type="tel" required maxlength="30" autocomplete="tel" inputmode="tel" class={input} />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="ag-address" class={label}>Business address or service area</label>
+              <input id="ag-address" name="address" required maxlength="240" autocomplete="street-address" class={input} />
+            </div>
+            <div>
+              <label for="ag-website" class={label}>Website <span class="font-normal text-slate">(if you have one)</span></label>
+              <input id="ag-website" name="website_url" maxlength="200" inputmode="url" placeholder="yourbusiness.com" class={input} />
+            </div>
+            <div>
+              <label for="ag-start" class={label}>Start Date</label>
+              <input id="ag-start" name="start_date" type="date" required class={input} />
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="mb-4 text-xl font-bold">Your plan</legend>
+            <div class="grid gap-3">
+              {
+                Object.entries(agreementPlans).map(([id, p]) => (
+                  <label class={choice}>
+                    <input type="radio" name="plan" value={id} required class="mt-1 h-5 w-5 shrink-0 accent-ink" />
+                    <span>
+                      <span class="block text-lg font-bold">{p.name}</span>
+                      <span class="mt-1 block text-sm text-slate">
+                        CA${p.monthly.CAD} / US${p.monthly.USD} a month
+                        {p.upfront ? `, paid in full up front (CA$${fmt(p.upfront.CAD)} / US$${fmt(p.upfront.USD)})` : ', billed monthly'}
+                        {p.setupWaived ? '. Setup fee waived.' : '. Plus the setup fee.'}
+                      </span>
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+
+            <div class="mt-8 grid gap-8 sm:grid-cols-2">
+              <div>
+                <p class="text-base font-bold">Currency</p>
+                <div class="mt-3 grid gap-2">
+                  <label class={choice}><input type="radio" name="currency" value="CAD" required class="mt-0.5 h-5 w-5 accent-ink" /><span class="font-semibold">CAD (Canadian business)</span></label>
+                  <label class={choice}><input type="radio" name="currency" value="USD" class="mt-0.5 h-5 w-5 accent-ink" /><span class="font-semibold">USD (US business)</span></label>
+                </div>
+              </div>
+              <div id="setup-group">
+                <p class="text-base font-bold">Your Google Business Profile</p>
+                <div class="mt-3 grid gap-2">
+                  <label class={choice}><input type="radio" name="setup" value="existing" class="mt-0.5 h-5 w-5 accent-ink" /><span><span class="block font-semibold">Verified, and we can manage it</span><span class="block text-sm text-slate">Setup CA$500 / US$350</span></span></label>
+                  <label class={choice}><input type="radio" name="setup" value="new" class="mt-0.5 h-5 w-5 accent-ink" /><span><span class="block font-semibold">Needs creating, claiming or verifying</span><span class="block text-sm text-slate">Setup CA$750 / US$525</span></span></label>
+                  <label class={choice}><input type="radio" name="setup" value="unsure" class="mt-0.5 h-5 w-5 accent-ink" /><span><span class="block font-semibold">Not sure</span><span class="block text-sm text-slate">We'll confirm which fee applies before invoicing</span></span></label>
+                </div>
+              </div>
+            </div>
+
+            <div id="summary" class="on-dark mt-8 rounded-2xl bg-ink p-5 text-paper" aria-live="polite">
+              <p class="text-sm font-semibold text-mist">Due on the Start Date</p>
+              <p id="summary-text" class="mt-1 text-xl font-bold leading-snug">Choose a plan and currency to see your total.</p>
+              <p class="mt-2 text-sm text-mist">Plus applicable taxes.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="grid gap-5">
+            <legend class="mb-4 text-xl font-bold">Sign</legend>
+            <label class="flex items-start gap-3 text-base leading-snug">
+              <input name="agree" type="checkbox" required class="mt-0.5 h-5 w-5 shrink-0 accent-ink" />
+              <span>{consents.agree}</span>
+            </label>
+            <label class="flex items-start gap-3 text-base leading-snug">
+              <input name="authority" type="checkbox" required class="mt-0.5 h-5 w-5 shrink-0 accent-ink" />
+              <span>{consents.authority}</span>
+            </label>
+            <label id="card-consent" class="hidden items-start gap-3 text-base leading-snug">
+              <input name="card" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-ink" />
+              <span>{consents.card}</span>
+            </label>
+            <label id="prepaid-consent" class="hidden items-start gap-3 text-base leading-snug">
+              <input name="prepaid" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-ink" />
+              <span>{consents.prepaid}</span>
+            </label>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="ag-signature" class={label}>Type your full name to sign</label>
+                <input id="ag-signature" name="signature" required maxlength="120" autocomplete="name" class:list={[input, 'text-xl italic']} />
+              </div>
+              <div>
+                <p class={label}>Date</p>
+                <p id="ag-date" class="mt-2 rounded-xl border-2 border-transparent px-1 py-3 text-base font-semibold">Today</p>
+              </div>
+            </div>
+          </fieldset>
+
+          {/* Honeypot: hidden from people, filled in by bots. */}
+          <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+            <label for="ag-hp">Leave this field empty</label>
+            <input id="ag-hp" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="flex flex-col items-start gap-3">
+            <p id="ag-error" class="hidden rounded-2xl bg-[#fde2dc] p-4 text-base font-semibold text-[#7a1f10]" role="alert"></p>
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center rounded-full bg-ink px-7 py-4 text-lg font-semibold leading-tight text-paper transition-transform duration-150 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+              data-event="agreement_submit_click"
+              data-location="agreement">Sign the agreement</button
+            >
+            {!live && <span class="rounded bg-[#ffd166] px-2 py-1 text-xs font-semibold text-ink">Not live: set WEB3FORMS_ACCESS_KEY</span>}
+            <p class="text-sm text-slate">
+              Your signature and these details are emailed to {signer.company}. See our <a href="/privacy/" class="underline underline-offset-2">privacy policy</a>.
+            </p>
+          </div>
+        </form>
+
+        <!-- Shown after signing: the signed record, ready to print or save as PDF. -->
+        <div id="signed" class="hidden" tabindex="-1">
+          <div class="on-dark rounded-3xl bg-ink p-6 text-paper print:hidden sm:p-8">
+            <p class="text-2xl font-bold">Signed. Thank you.</p>
+            <p class="mt-2 text-lg leading-relaxed text-mist">
+              {signer.name} will countersign and email you a copy within 1 business day. Save your own copy now if you'd like one.
+            </p>
+            <button id="print-btn" type="button" class="mt-5 inline-flex items-center justify-center rounded-full bg-sun px-6 py-4 text-base font-semibold text-ink">
+              Save a copy (PDF)
+            </button>
+          </div>
+          <dl id="signed-record" class="mt-8 grid gap-x-6 gap-y-3 rounded-2xl bg-chalk p-6 ring-1 ring-paper-2 sm:grid-cols-[14rem_1fr]"></dl>
+          <div class="mt-6 rounded-2xl bg-chalk p-6 ring-1 ring-paper-2">
+            <p class="font-bold">For {signer.company}</p>
+            <p class="mt-2">{signer.name}, {signer.title}</p>
+            <p class="mt-1 text-slate">Countersignature to follow by email from {CONTACT_EMAIL}.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<style is:global>
+  @media print {
+    header, footer, .skip-link { display: none !important; }
+    body { background: #fff !important; }
+    #agreement-text, #signed-record { color: #000; }
+  }
+</style>
+
+<script>
+  type Cur = 'CAD' | 'USD';
+  const form = document.getElementById('agreement-form') as HTMLFormElement | null;
+  if (form) {
+    const plans = JSON.parse(form.dataset.plans!);
+    const setupFees = JSON.parse(form.dataset.setup!);
+    const consents = JSON.parse(form.dataset.consents!);
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const errorBox = $('ag-error');
+    const summary = $('summary-text');
+    const cardConsent = $('card-consent');
+    const prepaidConsent = $('prepaid-consent');
+    const setupGroup = $('setup-group');
+    const loadedAt = Date.now();
+    const today = new Date();
+    $('ag-date').textContent = today.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+
+    // Optional prefill from the link: ?plan=12-month&currency=CAD&setup=existing&start=2027-01-05
+    const q = new URLSearchParams(location.search);
+    const pick = (name: string, value: string | null) => {
+      const el = value && form.querySelector<HTMLInputElement>(`input[name="${name}"][value="${CSS.escape(value)}"]`);
+      if (el) el.checked = true;
+    };
+    pick('plan', q.get('plan'));
+    pick('currency', q.get('currency'));
+    pick('setup', q.get('setup'));
+    if (/^\d{4}-\d{2}-\d{2}$/.test(q.get('start') ?? '')) (form.elements.namedItem('start_date') as HTMLInputElement).value = q.get('start')!;
+
+    const money = (cur: Cur, n: number) => `${cur === 'CAD' ? 'CA' : 'US'}$${n.toLocaleString('en-US')}`;
+    const value = (name: string) => (form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? '');
+
+    // Works out what's due on the Start Date. Returns null until plan and currency are chosen.
+    function totals() {
+      const planId = value('plan');
+      const cur = value('currency') as Cur;
+      const setup = value('setup');
+      if (!planId || !cur) return null;
+      const plan = plans[planId];
+      const base = plan.upfront ? plan.upfront[cur] : plan.monthly[cur];
+      let setupText = 'Setup fee waived';
+      let setupAmount = 0;
+      if (!plan.setupWaived) {
+        if (setup === 'existing' || setup === 'new') {
+          setupAmount = setupFees[setup][cur];
+          setupText = `Setup fee ${money(cur, setupAmount)}`;
+        } else {
+          setupText = `Setup fee ${money(cur, setupFees.existing[cur])} or ${money(cur, setupFees.new[cur])}, confirmed before invoicing`;
+        }
+      }
+      const planText = plan.upfront ? `${plan.name}: ${money(cur, base)} up front` : `${plan.name}: ${money(cur, base)} a month`;
+      const known = plan.setupWaived || setup === 'existing' || setup === 'new';
+      const due = known ? money(cur, base + setupAmount) : null;
+      return { planId, plan, cur, setup, planText, setupText, due };
+    }
+
+    function update() {
+      const t = totals();
+      const planId = value('plan');
+      cardConsent.classList.toggle('hidden', planId !== 'monthly');
+      cardConsent.classList.toggle('flex', planId === 'monthly');
+      prepaidConsent.classList.toggle('hidden', !(planId === '6-month' || planId === '12-month'));
+      prepaidConsent.classList.toggle('flex', planId === '6-month' || planId === '12-month');
+      setupGroup.classList.toggle('opacity-50', planId === '12-month');
+      if (!t) {
+        summary.textContent = 'Choose a plan and currency to see your total.';
+        return;
+      }
+      summary.textContent = t.due ? `${t.due} (${t.planText}. ${t.setupText}.)` : `${t.planText}. ${t.setupText}.`;
+    }
+    form.addEventListener('change', update);
+    update();
+
+    const fail = (msg: string, field?: HTMLElement | null) => {
+      errorBox.textContent = msg;
+      errorBox.classList.remove('hidden');
+      field?.focus();
+    };
+
+    // A fingerprint of the exact agreement wording the client saw (SHA-256 of its text).
+    async function fingerprint() {
+      const text = (document.getElementById('agreement-text')!.textContent ?? '').replace(/\s+/g, ' ').trim();
+      const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.add('hidden');
+      const data = new FormData(form);
+      const t = totals();
+
+      for (const el of form.querySelectorAll<HTMLInputElement>('input[required]')) {
+        if (el.type === 'radio') continue;
+        if (el.type === 'checkbox' ? !el.checked : !el.value.trim() || !el.checkValidity()) {
+          const name = el.labels?.[0]?.textContent?.trim() || 'this field';
+          return fail(el.type === 'checkbox' ? 'Please tick every box in the signing section.' : `Please check: ${name}`, el);
+        }
+      }
+      if (!t) return fail('Please choose a plan and a currency.');
+      if (!t.plan.setupWaived && !t.setup) return fail('Please tell us about your Google Business Profile, so we know which setup fee applies.');
+      if (t.planId === 'monthly' && data.get('card') !== 'on') return fail('Please tick the card authorization to continue with month-to-month.');
+      if (t.planId !== 'monthly' && data.get('prepaid') !== 'on') return fail('Please confirm you understand prepaid plans are not refundable.');
+
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      const get = (k: string) => String(data.get(k) ?? '').trim();
+      const signedAt = new Date();
+      const record: [string, string][] = [
+        ['Legal business name', get('legal_name')],
+        ['Operating name', get('operating_name') || '(same)'],
+        ['Contact', `${get('contact_name')}, ${get('contact_title')}`],
+        ['Email', get('email')],
+        ['Phone', get('phone')],
+        ['Address or service area', get('address')],
+        ['Website', get('website_url') || '(none given)'],
+        ['Start Date', get('start_date')],
+        ['Plan', t.planText],
+        ['Setup', t.setupText],
+        ['Due on Start Date', t.due ? `${t.due} plus applicable taxes` : 'To be confirmed (setup fee depends on your profile)'],
+        ['Signed by', `${get('signature')} (typed signature)`],
+        ['Signed on', signedAt.toLocaleString('en-CA', { dateStyle: 'long', timeStyle: 'short' })],
+        ['Agreement version', form.dataset.version!],
+      ];
+
+      // Bots fill the hidden field or submit instantly: pretend it worked and send nothing.
+      const isBot = get('company_website') !== '' || Date.now() - loadedAt < 3000;
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint && !isBot) return fail('This form is not connected yet.');
+
+      button.disabled = true;
+      try {
+        const hash = await fingerprint();
+        record.push(['Agreement fingerprint', hash]);
+        if (!isBot) {
+          const payload: Record<string, unknown> = {
+            access_key: form.dataset.accessKey,
+            subject: `Signed agreement: ${get('legal_name')} (${t.plan.name}, ${t.cur})`,
+            from_name: 'Get Found website',
+            replyto: get('email'),
+            ...Object.fromEntries(record),
+            'Consent: agreement': consents.agree,
+            'Consent: authority': consents.authority,
+            'Consent: card or prepaid': t.planId === 'monthly' ? consents.card : consents.prepaid,
+            'Signed at (UTC)': signedAt.toISOString(),
+            'Signer time zone': Intl.DateTimeFormat().resolvedOptions().timeZone,
+            'Browser': navigator.userAgent,
+            'Page': location.href,
+          };
+          const res = await fetch(endpoint!, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error(String(res.status));
+        }
+
+        // Show the signed record in place of the form.
+        const dl = document.getElementById('signed-record')!;
+        dl.replaceChildren(
+          ...record.flatMap(([k, v]) => {
+            const dt = document.createElement('dt');
+            dt.className = 'text-sm font-semibold text-slate';
+            dt.textContent = k;
+            const dd = document.createElement('dd');
+            dd.className = 'break-words font-semibold' + (k === 'Signed by' ? ' text-xl italic' : '') + (k === 'Agreement fingerprint' ? ' text-xs font-normal' : '');
+            dd.textContent = v;
+            return [dt, dd];
+          }),
+        );
+        form.classList.add('hidden');
+        const signed = document.getElementById('signed')!;
+        signed.classList.remove('hidden');
+        signed.focus();
+        const detail = { name: 'agreement_signed', location: 'agreement' };
+        window.dispatchEvent(new CustomEvent('gf:event', { detail }));
+      } catch {
+        fail(`Sorry, that didn't send. Please try again, or email ${'hello@getfoundwithaltura.com'}.`);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+  }
+</script>
