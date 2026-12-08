@@ -197,9 +197,9 @@ const fmt = (n: number) => n.toLocaleString('en-US');
             <p class="mt-2 text-lg leading-relaxed text-mist">
               {signer.name} will countersign and email you a copy within 1 business day. Save your own copy now if you'd like one.
             </p>
-            <button id="print-btn" type="button" class="mt-5 inline-flex items-center justify-center rounded-full bg-sun px-6 py-4 text-base font-semibold text-ink">
-              Save a copy (PDF)
-            </button>
+            <a id="copy-link" href="/agreement/signed/" target="_blank" rel="noopener" class="mt-5 inline-flex items-center justify-center rounded-full bg-sun px-6 py-4 text-base font-semibold text-ink">
+              Open your signed copy (save as PDF)
+            </a>
           </div>
           <dl id="signed-record" class="mt-8 grid gap-x-6 gap-y-3 rounded-2xl bg-chalk p-6 ring-1 ring-paper-2 sm:grid-cols-[14rem_1fr]"></dl>
           <div class="mt-6 rounded-2xl bg-chalk p-6 ring-1 ring-paper-2">
@@ -222,6 +222,7 @@ const fmt = (n: number) => n.toLocaleString('en-US');
 </style>
 
 <script>
+  import { encodeSignedCopy, agreementFingerprint } from '../lib/signed-copy';
   type Cur = 'CAD' | 'USD';
   const form = document.getElementById('agreement-form') as HTMLFormElement | null;
   if (form) {
@@ -299,13 +300,6 @@ const fmt = (n: number) => n.toLocaleString('en-US');
       field?.focus();
     };
 
-    // A fingerprint of the exact agreement wording the client saw (SHA-256 of its text).
-    async function fingerprint() {
-      const text = (document.getElementById('agreement-text')!.textContent ?? '').replace(/\s+/g, ' ').trim();
-      const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-      return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
-    }
-
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       errorBox.classList.add('hidden');
@@ -352,18 +346,21 @@ const fmt = (n: number) => n.toLocaleString('en-US');
 
       button.disabled = true;
       try {
-        const hash = await fingerprint();
-        record.push(['Agreement fingerprint', hash]);
+        // A fingerprint of the exact agreement wording the client saw (SHA-256 of its text).
+        record.push(['Agreement fingerprint', await agreementFingerprint()]);
+        const ticked = [consents.agree, consents.authority, t.planId === 'monthly' ? consents.card : consents.prepaid];
+        const copyLink = `${location.origin}/agreement/signed/#${encodeSignedCopy({ v: form.dataset.version!, r: record, c: ticked })}`;
         {
           const payload: Record<string, unknown> = {
             access_key: form.dataset.accessKey,
             subject: `${suspicious ? '[CHECK: possible bot] ' : ''}Signed agreement: ${get('legal_name')} (${t.plan.name}, ${t.cur})`,
             from_name: 'Get Found website',
             replyto: get('email'),
+            'Signed copy (open, then Save as PDF)': copyLink,
             ...Object.fromEntries(record),
-            'Consent: agreement': consents.agree,
-            'Consent: authority': consents.authority,
-            'Consent: card or prepaid': t.planId === 'monthly' ? consents.card : consents.prepaid,
+            'Consent: agreement': ticked[0],
+            'Consent: authority': ticked[1],
+            'Consent: card or prepaid': ticked[2],
             'Signed at (UTC)': signedAt.toISOString(),
             'Signer time zone': Intl.DateTimeFormat().resolvedOptions().timeZone,
             'Browser': navigator.userAgent,
@@ -390,6 +387,7 @@ const fmt = (n: number) => n.toLocaleString('en-US');
             return [dt, dd];
           }),
         );
+        (document.getElementById('copy-link') as HTMLAnchorElement).href = copyLink;
         form.classList.add('hidden');
         const signed = document.getElementById('signed')!;
         signed.classList.remove('hidden');
@@ -403,6 +401,5 @@ const fmt = (n: number) => n.toLocaleString('en-US');
       }
     });
 
-    document.getElementById('print-btn')?.addEventListener('click', () => window.print());
   }
 </script>
