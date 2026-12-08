@@ -172,7 +172,7 @@ const fmt = (n: number) => n.toLocaleString('en-US');
           {/* Honeypot: hidden from people, filled in by bots. */}
           <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
             <label for="ag-hp">Leave this field empty</label>
-            <input id="ag-hp" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+            <input id="ag-hp" name="hp_x7q" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" />
           </div>
 
           <div class="flex flex-col items-start gap-3">
@@ -344,19 +344,20 @@ const fmt = (n: number) => n.toLocaleString('en-US');
         ['Agreement version', form.dataset.version!],
       ];
 
-      // Bots fill the hidden field or submit instantly: pretend it worked and send nothing.
-      const isBot = get('company_website') !== '' || Date.now() - loadedAt < 3000;
+      // Bots fill the hidden field or submit instantly. A signed agreement is too important to drop,
+      // so a suspicious one is still sent, flagged in the subject for you to check.
+      const suspicious = get('hp_x7q') !== '' || Date.now() - loadedAt < 3000;
       const endpoint = form.dataset.endpoint;
-      if (!endpoint && !isBot) return fail('This form is not connected yet.');
+      if (!endpoint) return fail('This form is not connected yet.');
 
       button.disabled = true;
       try {
         const hash = await fingerprint();
         record.push(['Agreement fingerprint', hash]);
-        if (!isBot) {
+        {
           const payload: Record<string, unknown> = {
             access_key: form.dataset.accessKey,
-            subject: `Signed agreement: ${get('legal_name')} (${t.plan.name}, ${t.cur})`,
+            subject: `${suspicious ? '[CHECK: possible bot] ' : ''}Signed agreement: ${get('legal_name')} (${t.plan.name}, ${t.cur})`,
             from_name: 'Get Found website',
             replyto: get('email'),
             ...Object.fromEntries(record),
