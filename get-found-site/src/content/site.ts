@@ -28,6 +28,9 @@ export const SCORECARD_FORM_ENDPOINT = WEB3FORMS_ACCESS_KEY ? 'https://api.web3f
 export const CTA_EMAIL_SUBJECT = 'Question about Get Found';
 
 export const SUBSTACK_URL = 'https://substack.com/@nathanielaltura';
+/** Nathaniel's own profiles, linked from the About page and its structured data. */
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/nathaniel-larivee-altura-marketing/';
+export const INSTAGRAM_URL = 'https://www.instagram.com/nathaniel.altura/';
 
 /**
  * Analytics slot. Off by default.
@@ -732,6 +735,8 @@ export const aboutPage = {
       'I also write about the business of health, on Substack and on social media.',
     ],
     substackLabel: 'Read my Substack',
+    linkedinLabel: 'LinkedIn',
+    instagramLabel: 'Instagram',
   },
   team: {
     heading: "Who's behind Get Found",

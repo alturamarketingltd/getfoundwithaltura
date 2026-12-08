@@ -5,7 +5,7 @@
  */
 import Layout from '../layouts/Layout.astro';
 import { Picture } from 'astro:assets';
-import { site, why, aboutPage as a, checkPage, SUBSTACK_URL } from '../content/site';
+import { site, why, aboutPage as a, checkPage, SUBSTACK_URL, LINKEDIN_URL, INSTAGRAM_URL } from '../content/site';
 import founderPhoto from '../assets/founder.jpg';
 import { withUtm } from '../lib/cta';
 
@@ -37,7 +37,7 @@ const jsonLd = [
     worksFor: { '@id': businessId },
     homeLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressRegion: site.companyRegion, addressCountry: site.companyCountry } },
     knowsAbout: ['Local SEO', 'Google Business Profile', 'AI search visibility', 'Health and fitness marketing', 'Website design for clinics'],
-    sameAs: [SUBSTACK_URL],
+    sameAs: [SUBSTACK_URL, LINKEDIN_URL, INSTAGRAM_URL],
   },
 ];
 ---
@@ -128,15 +128,19 @@ const jsonLd = [
       <div>
         <h2 id="outside-h" class="h2">{a.outside.heading}</h2>
         {a.outside.paragraphs.map((p) => <p class="mt-5 max-w-[62ch] text-lg leading-relaxed text-slate">{p}</p>)}
-        <p class="mt-4">
-          <a
-            href={withUtm(SUBSTACK_URL, 'about')}
-            class="inline-block py-2 text-lg font-semibold underline underline-offset-4"
-            data-event="substack_click"
-            data-location="about"
-            rel="noopener">{a.outside.substackLabel} <span aria-hidden="true">&rarr;</span></a
-          >
-        </p>
+        <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-lg font-semibold">
+          <li>
+            <a
+              href={withUtm(SUBSTACK_URL, 'about')}
+              class="inline-block py-2 underline underline-offset-4"
+              data-event="substack_click"
+              data-location="about"
+              rel="noopener">{a.outside.substackLabel} <span aria-hidden="true">&rarr;</span></a
+            >
+          </li>
+          <li><a href={LINKEDIN_URL} class="inline-block py-2 underline underline-offset-4" data-event="linkedin_click" data-location="about" rel="me noopener">{a.outside.linkedinLabel}</a></li>
+          <li><a href={INSTAGRAM_URL} class="inline-block py-2 underline underline-offset-4" data-event="instagram_click" data-location="about" rel="me noopener">{a.outside.instagramLabel}</a></li>
+        </ul>
       </div>
       <div>
         <h2 class="h2">{a.team.heading}</h2>
