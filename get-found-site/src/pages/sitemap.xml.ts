@@ -4,7 +4,7 @@ import { getPosts } from '../lib/blog';
 
 // Add new pages here.
 // Trailing slashes match the canonical URLs (Cloudflare redirects /check to /check/).
-const pages = ['/', '/check/', '/privacy/', '/terms/'];
+const pages = ['/', '/check/', '/about/', '/privacy/', '/terms/'];
 
 export const GET: APIRoute = async () => {
   const posts = await getPosts();

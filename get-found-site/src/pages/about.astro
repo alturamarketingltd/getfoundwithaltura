@@ -1,0 +1,165 @@
+---
+/**
+ * /about/: Nathaniel's story, why Get Found is one service, and who runs it.
+ * Copy lives in aboutPage (src/content/site.ts). Every fact there comes from Nathaniel.
+ */
+import Layout from '../layouts/Layout.astro';
+import { Picture } from 'astro:assets';
+import { site, why, aboutPage as a, checkPage, SUBSTACK_URL } from '../content/site';
+import founderPhoto from '../assets/founder.jpg';
+import { withUtm } from '../lib/cta';
+
+const f = why.founder;
+const businessId = `${site.url}/#business`;
+const url = `${site.url}/about/`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': `${url}#page`,
+    url,
+    name: a.title,
+    description: a.description,
+    mainEntity: { '@id': `${site.url}/#founder` },
+    about: { '@id': businessId },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${site.url}/#founder`,
+    name: f.fullName,
+    givenName: 'Nathaniel',
+    familyName: 'Larivee',
+    jobTitle: 'Founder',
+    url,
+    image: new URL(founderPhoto.src, site.url).toString(),
+    worksFor: { '@id': businessId },
+    homeLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressRegion: site.companyRegion, addressCountry: site.companyCountry } },
+    knowsAbout: ['Local SEO', 'Google Business Profile', 'AI search visibility', 'Health and fitness marketing', 'Website design for clinics'],
+    sameAs: [SUBSTACK_URL],
+  },
+];
+---
+
+<Layout title={a.title} description={a.description} jsonLd={jsonLd}>
+  <!-- 1. Who I am -->
+  <section class="on-dark bg-ink text-paper">
+    <div class="wrap grid items-center gap-10 pb-16 pt-8 md:grid-cols-[1.15fr_1fr] md:gap-14 md:pb-24 md:pt-14">
+      <div>
+        <h1 class="text-[2.25rem] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[3.25rem]">{a.headline}</h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-mist sm:text-xl">{a.intro}</p>
+      </div>
+      <div class="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl md:max-w-none">
+        <Picture
+          src={founderPhoto}
+          alt={a.photoAlt}
+          formats={['avif', 'webp']}
+          widths={[400, 700, 1000]}
+          sizes="(min-width: 768px) 28rem, 24rem"
+          loading="eager"
+          class="absolute inset-0 h-full w-full object-cover object-[50%_25%]"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. How I got here -->
+  <section class="section on-light bg-paper text-ink" aria-labelledby="story-h">
+    <div class="wrap grid gap-10 md:grid-cols-[1fr_1.6fr] md:gap-14 lg:gap-24">
+      <h2 id="story-h" class="h2 md:sticky md:top-8 md:self-start">{a.story.heading}</h2>
+      <ol class="grid gap-0">
+        {
+          a.story.steps.map((step, i) => (
+            <li class="relative grid grid-cols-[2.5rem_1fr] gap-x-5 pb-9 last:pb-0">
+              {i < a.story.steps.length - 1 && <span class="absolute left-[1.2rem] top-11 bottom-1 w-0.5 bg-ink/20" aria-hidden="true" />}
+              <span
+                class:list={[
+                  'flex h-10 w-10 items-center justify-center rounded-full text-base font-bold',
+                  i === a.story.steps.length - 1 ? 'bg-sun text-ink' : 'bg-ink text-paper',
+                ]}
+                aria-hidden="true">{i + 1}</span
+              >
+              <div class="pt-1.5">
+                <h3 class="text-xl font-bold">{step.title}</h3>
+                <p class="mt-2 max-w-[62ch] text-lg leading-relaxed text-slate">{step.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. Why one service, and why clinics -->
+  <section class="section on-light bg-chalk text-ink" aria-labelledby="one-h">
+    <div class="wrap grid gap-16 md:grid-cols-2 md:gap-14 lg:gap-24">
+      <div>
+        <h2 id="one-h" class="h2">{a.oneService.heading}</h2>
+        {a.oneService.paragraphs.map((p) => <p class="mt-5 max-w-[62ch] text-lg leading-relaxed text-slate">{p}</p>)}
+      </div>
+      <div>
+        <h2 class="h2">{a.clinics.heading}</h2>
+        {a.clinics.paragraphs.map((p) => <p class="mt-5 max-w-[62ch] text-lg leading-relaxed text-slate">{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Sozo -->
+  <section class="section on-light bg-paper text-ink" aria-labelledby="sozo-h">
+    <div class="wrap">
+      <h2 id="sozo-h" class="h2">{a.sozo.heading}</h2>
+      <p class="mt-5 max-w-[62ch] text-lg leading-relaxed text-slate">{a.sozo.body}</p>
+      <figure class="mt-10 border-l-4 border-sun pl-6 sm:pl-8">
+        <blockquote class="text-pretty max-w-[52ch] text-2xl font-semibold leading-snug sm:text-[1.75rem]">"{a.sozo.quote}"</blockquote>
+        <figcaption class="mt-4 text-pretty text-base text-slate">{a.sozo.quoteBy}</figcaption>
+      </figure>
+      <p class="mt-8">
+        <a href={a.sozo.linkHref} class="inline-block py-2 text-lg font-semibold underline underline-offset-4" data-event="about_sozo_click" data-location="about"
+          >{a.sozo.linkLabel} <span aria-hidden="true">&rarr;</span></a
+        >
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. Outside work, and who's behind Get Found -->
+  <section class="section on-light border-t border-paper-2 bg-paper text-ink" aria-labelledby="outside-h">
+    <div class="wrap grid gap-16 md:grid-cols-2 md:gap-14 lg:gap-24">
+      <div>
+        <h2 id="outside-h" class="h2">{a.outside.heading}</h2>
+        {a.outside.paragraphs.map((p) => <p class="mt-5 max-w-[62ch] text-lg leading-relaxed text-slate">{p}</p>)}
+        <p class="mt-4">
+          <a
+            href={withUtm(SUBSTACK_URL, 'about')}
+            class="inline-block py-2 text-lg font-semibold underline underline-offset-4"
+            data-event="substack_click"
+            data-location="about"
+            rel="noopener">{a.outside.substackLabel} <span aria-hidden="true">&rarr;</span></a
+          >
+        </p>
+      </div>
+      <div>
+        <h2 class="h2">{a.team.heading}</h2>
+        {a.team.paragraphs.map((p) => <p class="mt-5 max-w-[62ch] text-lg leading-relaxed text-slate">{p}</p>)}
+        <p class="mt-5 text-base text-slate">{a.team.location}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Next step -->
+  <section class="on-dark bg-ink text-paper" aria-labelledby="about-cta-h">
+    <div class="wrap py-16 md:py-24">
+      <h2 id="about-cta-h" class="h2">{a.cta.heading}</h2>
+      <p class="mt-4 max-w-[62ch] text-lg leading-relaxed text-mist">{a.cta.body}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a
+          href="/check/"
+          class="inline-flex items-center justify-center rounded-full bg-sun px-6 py-4 text-base font-semibold leading-tight text-ink transition-transform duration-150 hover:-translate-y-0.5 sm:text-lg"
+          data-event="scorecard_cta_click"
+          data-location="about">{checkPage.backToTop}</a
+        >
+        <a href="/#how-it-works" class="inline-block py-2 font-semibold underline underline-offset-4 hover:text-mist">{a.cta.secondary}</a>
+      </div>
+    </div>
+  </section>
+</Layout>

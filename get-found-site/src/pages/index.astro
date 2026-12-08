@@ -288,6 +288,11 @@ const icons: Record<string, string> = {
           <p class="mt-1 text-mist">{why.founder.role}</p>
           {why.founder.bio.map((line) => <p class="mt-4 max-w-2xl text-lg leading-relaxed">{line}</p>)}
           <p class="mt-4 text-mist">{why.founder.location}</p>
+          <p class="mt-4">
+            <a href="/about/" class="inline-block py-2 font-semibold text-paper underline underline-offset-4 hover:text-mist" data-event="about_click" data-location="why-get-found"
+              >More about me and how Get Found started <span aria-hidden="true">&rarr;</span></a
+            >
+          </p>
           <p class="mt-6 max-w-2xl text-mist">
             {why.substack.text}{' '}
             <a

@@ -27,7 +27,7 @@ const jsonLd = [
     url,
     mainEntityOfPage: url,
     image: new URL(site.ogImage, site.url).toString(),
-    author: { '@type': 'Person', name: why.founder.name, jobTitle: why.founder.role },
+    author: { '@type': 'Person', '@id': `${site.url}/#founder`, name: why.founder.fullName, jobTitle: 'Founder', url: `${site.url}/about/` },
     publisher: { '@id': `${site.url}/#business` },
   },
 ];
@@ -46,7 +46,7 @@ const jsonLd = [
         <div class="mt-8 flex items-center gap-4">
           <Picture src={founderPhoto} alt="" widths={[96, 192]} sizes="48px" formats={['avif', 'webp']} class="h-12 w-12 rounded-full object-cover" />
           <p class="text-sm leading-snug">
-            <span class="font-semibold">{why.founder.name}</span>, <span class="text-mist">{why.founder.role}</span><br />
+            <a href="/about/" class="font-semibold underline underline-offset-4 hover:text-mist">{why.founder.fullName}</a>, <span class="text-mist">{why.founder.role}</span><br />
             <time datetime={date.toISOString()} class="text-mist">{formatDate(date)}</time>
           </p>
         </div>

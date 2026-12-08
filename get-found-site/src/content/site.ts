@@ -62,6 +62,7 @@ export const nav = [
   { label: 'Pricing', href: '/#pricing' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Blog', href: '/blog/' },
+  { label: 'About', href: '/about/' },
 ];
 
 export const cta = {
@@ -390,6 +391,7 @@ export const why = {
    */
   founder: {
     name: 'Nathaniel',
+    fullName: 'Nathaniel Larivee',
     role: 'Founder, Get Found With Altura',
     photo: 'founder.jpg',
     photoAlt: 'Nathaniel, founder of Get Found',
@@ -659,6 +661,91 @@ export const checkPage = {
   formHeading: 'Get your free check',
   backToTop: 'Get your free check',
   learnMore: 'Learn more about Get Found',
+};
+
+/* ------------------------------------------------------------------ */
+/* About page (/about/)                                                 */
+/* ------------------------------------------------------------------ */
+
+/** Every fact here comes from Nathaniel. Don't add clients, numbers or results he hasn't confirmed. */
+export const aboutPage = {
+  title: 'About Nathaniel Larivee | Get Found',
+  description:
+    'Nathaniel Larivee has worked in health and fitness marketing for over 7 years, from an equipment brand for physios and chiros to clinics of his own. Why he built Get Found, and who runs it.',
+  headline: 'I spent years marketing to clinics. Now I work for them.',
+  intro:
+    "I'm Nathaniel Larivee. I've worked in health and fitness marketing for over 7 years, and for about the last 3 I've helped clinics, studios and gyms get found by the people near them.",
+  photoAlt: 'Nathaniel Larivee, founder of Get Found',
+  story: {
+    heading: 'How I got here',
+    steps: [
+      {
+        title: 'Graphic design',
+        body: "I started as a graphic designer. Less than a year in, I'd moved into marketing.",
+      },
+      {
+        title: 'Leading ads and graphics',
+        body: 'I led the ads and graphics team for a small company. They preferred I work as a contractor, which is how I ended up running my own business.',
+      },
+      {
+        title: 'Leading website and e-commerce teams',
+        body: 'That work brought me to a brand that sells equipment to physios and chiropractors. Its customers were clinics, and plenty of them needed better websites.',
+      },
+      {
+        title: 'Working with clinics directly',
+        body: 'So about 3 years ago I started working with clinics on my own. Since then I\'ve worked with more than a dozen, some on full website builds and some on advice and strategy.',
+      },
+      {
+        title: 'Get Found',
+        body: 'One monthly service for the problem nearly all of them had: people nearby couldn\'t find them.',
+      },
+    ],
+  },
+  oneService: {
+    heading: 'Most clinics need the same thing',
+    paragraphs: [
+      'Building websites one at a time, I kept hitting the same wall. A new site would look great, and almost nobody nearby would find it. Being found on Google and in AI answers was most of what held these businesses back, and a one-off project never left room to work on it.',
+      'I also watched clinics pay a lot for local SEO they had no way to check. I knew Google profiles, search and AI well enough to do that work properly, and to show it.',
+      'So I built Get Found as one service that fits almost any clinic, studio or gym. The same core work for everyone, a fixed monthly price, and a one-page report every month showing what we did and what changed.',
+    ],
+  },
+  clinics: {
+    heading: 'Why clinic owners',
+    paragraphs: [
+      'Years in e-commerce and marketing showed me plenty of people in it for a quick buck. Clinic owners are in it for their community. I like working for people like that.',
+      "The thing I see most often: owners buried in work that keeps them visible but pulls them away from the people they help. Updating the Google profile, writing posts, asking for reviews, fixing listings. A person with good AI tools can take that off their plate. That's the job I built Get Found to do.",
+    ],
+  },
+  sozo: {
+    heading: 'A project I\'m proud of',
+    body: 'Sozo Rooted Wellness, a clinic serving The Villages in Florida, offers 10 therapies, and its old site gave every one of them equal weight. I rewrote the language and rebuilt the layout around one question: what would you like to feel more of?',
+    quote:
+      "I have never been so thrilled with a website I go on mine all the time now just to look at it and I'm so proud to show people it so I cannot thank you enough.",
+    quoteBy: 'Darcelle Burandt, founder of Sozo Rooted Wellness',
+    linkLabel: 'Read the full story',
+    linkHref: '/blog/explain-what-you-do/',
+  },
+  outside: {
+    heading: 'Outside work',
+    paragraphs: [
+      "I ski, snowboard, run, hike, bike and play tennis, and I want to keep doing all of it for as long as I possibly can. That's how I ended up in health and fitness. It happened naturally.",
+      'I also write about the business of health, on Substack and on social media.',
+    ],
+    substackLabel: 'Read my Substack',
+  },
+  team: {
+    heading: "Who's behind Get Found",
+    paragraphs: [
+      'Get Found is a service by Altura Marketing LTD, a BC company I run with my fiancée and co-director, Soleil Goodman. We built Get Found together. I do the client work, and Soleil handles our books and audits.',
+      'I use AI to move faster. Every post and update is planned and checked by me before it goes live.',
+    ],
+    location: 'Based in BC. Working with businesses across Canada and the US.',
+  },
+  cta: {
+    heading: 'See where you stand',
+    body: 'Get a free one-page scorecard: where you show up in 5 local searches, how you compare with 3 nearby competitors, and whether ChatGPT names you.',
+    secondary: 'See how Get Found works',
+  },
 };
 
 /* ------------------------------------------------------------------ */
