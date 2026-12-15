@@ -95,7 +95,7 @@ export const hero = {
     lead: 'Built for',
     items: ['physio, chiro and massage clinics', 'gyms', 'fitness studios', 'recovery studios'],
   },
-  reassurance: 'Free. Emailed within one business day.',
+  reassurance: 'Free, checked by a person, emailed within one business day.',
   /** What the free check covers, shown under the hero button. */
   checkIncludes:
     'Your check shows where you appear in 5 local searches, how you compare with 3 nearby competitors, and whether ChatGPT mentions you.',
@@ -103,6 +103,9 @@ export const hero = {
    * Limited spots line under the hero button. Keep it true: update the number as spots fill,
    * and set enabled: false once they're gone.
    */
+  /** Small founder line at the bottom of the hero, linking to /about/. */
+  founderLine: 'Run by Nathaniel Larivee, 7+ years in health and fitness marketing.',
+  founderLinkLabel: 'About me',
   spots: {
     enabled: true,
     text: '5 client spots opening in January. Get your free check to secure yours.',
@@ -184,32 +187,38 @@ export const problem = {
 /* ------------------------------------------------------------------ */
 
 /**
- * Categories, not competitor names. Figures checked Nov 2026:
- * AI tools: typical published entry plans for Google profile tools ($25 to $100 per location).
+ * Categories, not competitor names. Only claims true of the category as a whole. Figures checked Nov 2026:
+ * Automated software: typical published entry plans for Google profile tools ($25 to $100 per location),
+ * which covers done-for-you autopilot plans around CA$99.
  * Agencies: Ahrefs survey of 439 SEO providers, local SEO average $1,557/month.
  * Get Found's price is read from pricing.plans, so it follows any price change.
  */
 export const comparison = {
   heading: 'Three ways to get found.',
   intro:
-    "Most clinics, studios and gyms don't need a full SEO team, and AI tools on their own don't know your business. Get Found sits in between.",
-  columns: ['An AI tool', 'Get Found', 'An SEO agency'],
+    "Most clinics, studios and gyms don't need a full SEO team, and automated software doesn't know your business. Get Found sits in between.",
+  columns: ['Automated software', 'Get Found', 'An SEO agency'],
   featured: 1,
   rows: [
     { label: 'Cost per month', cells: ['About US$25 to $100', '{price}', 'About US$1,557'] },
     {
       label: 'Who does the work',
-      cells: ['Software. You set it up and check it.', 'AI-assisted, planned and checked by a person', 'A team'],
+      cells: ['Software, on autopilot', 'AI-assisted, planned and checked by a person', 'A team'],
     },
-    { label: 'Your time each month', cells: ['Hours', 'Under 10 minutes', 'Meetings and calls'] },
-    { label: 'Health and fitness ad rules', cells: ['Not built in', 'Followed', 'Depends on the agency'] },
+    { label: 'Built for', cells: ['Any local business', 'Health and fitness only', 'Whoever hires them'] },
+    { label: 'Health and fitness ad rules', cells: ['Not specific to health', 'Followed', 'Depends on the agency'] },
+    {
+      label: 'Content',
+      cells: ['Often generic', 'A monthly article for your website, built on what people near you ask', 'Varies by package'],
+    },
+    { label: 'Your time each month', cells: ['Checking what it posts', 'Under 10 minutes', 'Meetings and calls'] },
     { label: 'Reporting', cells: ['Dashboards to read', '3 lines plus one page', 'Often long and technical'] },
-    { label: 'Content', cells: ['Often generic', 'Built on questions people near you are asking', 'Varies by package'] },
+    { label: 'Who you talk to', cells: ['A support inbox', 'Nathaniel, directly', 'An account manager'] },
     { label: 'Commitment', cells: ['Monthly', 'Monthly, or prepay 6 or 12 months', 'Often 6 to 12 months'] },
   ],
   pricePrefix: 'From',
   footnote:
-    'AI tool range: typical published entry plans for Google profile tools, November 2026. Agency figure: Ahrefs survey of 439 SEO providers.',
+    'Automated software range: typical published entry plans for Google profile tools, November 2026. Agency figure: Ahrefs survey of 439 SEO providers.',
 };
 
 /* ------------------------------------------------------------------ */
@@ -231,6 +240,11 @@ export const outcomes = {
       body: 'We keep the details AI tools draw on accurate and current, and check every month whether you show up in ChatGPT and Google AI answers.',
     },
     {
+      icon: 'page',
+      title: 'A new article on your website every month',
+      body: "Each one answers a question people near you are asking about services like yours. We publish it for you, or send it ready to post if you'd rather. It's yours to reuse on social media, in emails or in ads.",
+    },
+    {
       icon: 'star',
       title: 'More reviews, asked for automatically',
       body: 'Clients get a simple, polite request after a visit.',
@@ -239,11 +253,6 @@ export const outcomes = {
       icon: 'check',
       title: 'Correct details everywhere',
       body: 'Your name, address, phone and hours, correct on Apple Maps, Bing, Yelp, Facebook and the directories people actually use.',
-    },
-    {
-      icon: 'page',
-      title: 'Content built on what locals ask',
-      body: 'We look at the questions people in your area are asking about services like yours, then write a blog post each month that answers them. Reuse it on social media, in emails or in ads.',
     },
     {
       icon: 'mail',
@@ -579,7 +588,7 @@ export const finalCta = {
  * SCORECARD_FORM_ENDPOINT is set. Only promise a turnaround you can keep.
  */
 export const scorecard = {
-  body: "Tell us where you are and we'll email your free one-page scorecard within one business day. It shows where you appear for five local searches, how you compare with three nearby competitors, and whether ChatGPT mentions you.",
+  body: "Tell us where you are and we'll email your free one-page scorecard within one business day, checked by a person. It shows where you appear for five local searches, how you compare with three nearby competitors, and whether ChatGPT mentions you.",
   orBook: 'Questions first?',
   notLive: 'Not live yet: set WEB3FORMS_ACCESS_KEY in src/content/site.ts',
   form: {
@@ -621,7 +630,7 @@ export const checkPage = {
   headlineHighlight: 'show up',
   headlineAfter: ' on Google Maps and in ChatGPT.',
   subhead:
-    "For physio, chiro and massage clinics, gyms, fitness studios and recovery studios. Tell us where you are and we'll email you a one-page scorecard within one business day.",
+    "For physio, chiro and massage clinics, gyms, fitness studios and recovery studios. Tell us where you are and we'll email you a one-page scorecard, checked by a person, within one business day.",
   includes: {
     heading: "What's in your scorecard",
     items: [

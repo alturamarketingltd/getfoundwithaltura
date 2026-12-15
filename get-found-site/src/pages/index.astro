@@ -151,6 +151,22 @@ const icons: Record<string, string> = {
             >
           </p>
         )}
+        <a href="/about/" class="group mt-6 flex max-w-md items-center gap-3 text-sm leading-snug text-mist">
+          {founderPhoto && (
+            <Picture
+              src={founderPhoto}
+              alt=""
+              formats={['avif', 'webp']}
+              widths={[48, 96]}
+              sizes="48px"
+              class="h-12 w-12 shrink-0 rounded-full object-cover object-[50%_25%]"
+            />
+          )}
+          <span>
+            {hero.founderLine}{' '}
+            <span class="font-semibold text-paper underline underline-offset-4 group-hover:text-mist">{hero.founderLinkLabel}</span>
+          </span>
+        </a>
       </div>
       <MapMock />
     </div>
@@ -385,6 +401,12 @@ const icons: Record<string, string> = {
       {showScorecard ? (
         <>
           <p class="mx-auto mt-6 max-w-2xl text-xl text-slate">{scorecard.body}</p>
+          {hero.spots.enabled && (
+            <p class="mt-6 inline-flex items-center gap-2.5 rounded-full border border-slate/40 px-4 py-2 text-sm font-semibold text-ink">
+              <span class="h-2 w-2 shrink-0 rounded-full bg-ink" aria-hidden="true" />
+              {hero.spots.text}
+            </p>
+          )}
           <div id="scorecard" class="mx-auto mt-9 max-w-2xl scroll-mt-24">
             <Scorecard />
           </div>
